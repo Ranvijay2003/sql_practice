@@ -4,8 +4,6 @@ Select Query: Retreive any information from a table.
 
 Select [column_names] from table_name;
 
-select * from customers; --select everything(all columns) that are present in customer tables
-
 create database w3schools;
 use w3schools;
 CREATE TABLE Customers (
@@ -31,3 +29,48 @@ VALUES
     ('White Clover Markets', 'Karl Jablonski', '305 - 14th Ave. S. Suite 3B', 'Seattle', '98128', 'USA'),
     ('Wilman Kala', 'Matti Karttunen', 'Keskuskatu 45', 'Helsinki', '21240', 'Finland'),
     ('Wolski', 'Zbyszek', 'ul. Filtrowa 68', 'Walla', '01-012', 'Poland');
+
+Syntax
+SELECT column1, column2, ...
+FROM table_name;
+
+select * from customers; --select everything(all columns) that are present in customer tables
+
+SELECT CustomerName, City FROM Customers; --select only CustomerName and City from customer tables
+
+--DISTINCT--
+SELECT DISTINCT column1, column2, ...
+FROM table_name;
+
+SELECT DISTINCT country from customers; --select all unique country from customer table
+
+select count(distinct country) from customers; -- count the number of unique country
+--7
+
+select count(*) as total_rows from customers; -- added alias to the count result column
+--11
+
+SELECT Count(*) AS DistinctCountries
+FROM (SELECT DISTINCT Country FROM Customers);
+
+--WHERE--
+Syntax
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition;
+
+SELECT * FROM Customers
+WHERE Country = 'Mexico';-- select all column from table where country is Mexico
+-- only two records selected
+
+SELECT * FROM Customers
+WHERE CustomerID != 1; --select all rows where customer id is not equal to 1
+
+SELECT * FROM Customers
+WHERE CustomerID <> 1; --select all rows where customer id is not equal to 1
+
+SELECT * FROM Customers
+WHERE CustomerID >= 5 and CustomerID<=10;
+
+SELECT * FROM Customers
+WHERE CustomerID between 5 and 10;-- between is inclusive and it will return all customers whose id is greater than and equal to 5 and leass than and equal to 10
